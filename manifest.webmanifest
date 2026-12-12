@@ -1,0 +1,22 @@
+{
+  "name": "Pokédex 1025 – Sammlung",
+  "short_name": "Pokédex 1025",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#18253b",
+  "description": "Deine Haben-/Brauchen-Checkliste für alle 1.025 Pokémon der Generationen I–IX.",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pokédex 1025">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Pokédex 1025</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fb;--panel:#fff;--card:#fff;--text:#172033;--muted:#718096;--line:#e4e9f1;--accent:#e63946;--green:#16865b;--red:#d97706;--shadow:0 10px 30px rgba(20,35,60,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--panel:#111c2e;--card:#152238;--text:#f1f5f9;--muted:#9aa9bd;--line:#26364d;--shadow:0 10px 30px rgba(0,0,0,.2)}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f6fb;--panel:#fff;--card:#fff;--text:#172033;--muted:#718096;--line:#e4e9f1}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--card:#152238;--text:#f1f5f9;--muted:#9aa9bd;--line:#26364d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:linear-gradient(135deg,#18253b,#263b5c);color:white;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px #0002}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:21px;letter-spacing:-.5px}.sub{color:#c6d3e6;font-size:12px}.iconbtn{border:1px solid #ffffff3d;background:#ffffff16;color:white;border-radius:12px;padding:9px 11px;font-size:18px}
+main{max-width:850px;margin:auto;padding:14px}.summary{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.stats{display:flex;justify-content:space-between;align-items:end;gap:8px}.big{font-size:30px;font-weight:850;letter-spacing:-1px}.muted{color:var(--muted)}.track{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0 7px}.fill{height:100%;width:0;background:linear-gradient(90deg,#16a36a,#4ac78d);border-radius:99px;transition:width .2s}
+.statrow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.controls{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0}
+input,select,button{font:inherit}input[type=search],select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;min-height:44px}
+.filters{display:flex;gap:7px;overflow:auto;padding:1px 0 10px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:8px 12px;background:var(--panel);color:var(--muted);font-size:13px}.chip.active{background:#e63946;color:white;border-color:#e63946}
+.gen{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}.genhead{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;cursor:pointer;gap:10px}.gentitle{font-weight:800}.genmeta{font-size:12px;color:var(--muted)}.mini{height:5px;background:var(--line);border-radius:20px;margin-top:6px;overflow:hidden}.mini span{display:block;height:100%;background:var(--green)}.chev{color:var(--muted);font-size:18px}.grid{padding:0 10px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.poke{position:relative;background:var(--card);border:1px solid var(--line);border-radius:13px;min-width:0;padding:7px 5px 9px;text-align:center;cursor:pointer;user-select:none;transition:transform .1s,border-color .1s;min-height:130px}
+.poke:active{transform:scale(.97)}.poke.owned{border-color:#16865b;background:color-mix(in srgb,var(--card) 90%,#16865b 10%)}.poke.needed{border-color:#d97706}
+.poke img{width:100%;height:78px;object-fit:contain;display:block}.num{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}.pname{font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}.state{font-size:10px;margin-top:4px;font-weight:750}.owned .state{color:#20a66f}.needed .state{color:#d58a21}.dot{position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:#e49b2f}.owned .dot{background:#19a66d}.needed .dot{background:#e49b2f}
+.empty{text-align:center;padding:35px 12px;color:var(--muted)}.footer{font-size:11px;color:var(--muted);text-align:center;padding:18px 10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.action{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 11px;font-size:12px}.action.primary{background:#e63946;color:white;border-color:#e63946}
+.notice{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--muted);margin:10px 0}.progressline{height:4px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}.progressline span{display:block;height:100%;width:0;background:#e63946}
+@media(min-width:560px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.poke{min-height:148px}.poke img{height:94px}.pname{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="topline"><div><div class="brand">◉ Pokédex 1025</div><div class="sub">Deine Sammlung · Generation I–IX</div></div><button class="iconbtn" id="themeBtn" aria-label="Darstellung wechseln">◐</button></div></header>
+<main>
+<section class="summary">
+ <div class="stats"><div><div class="muted" style="font-size:12px">Gesamtfortschritt</div><div class="big"><span id="ownedCount">0</span><span class="muted" style="font-size:18px"> / 1025</span></div></div><div style="text-align:right"><div class="muted" style="font-size:12px">Vollständig</div><div class="big" id="percent">0%</div></div></div>
+ <div class="track"><div class="fill" id="totalFill"></div></div><div class="statrow"><span id="needCount">1025 brauche ich</span><span id="checkedCount">0 habe ich</span></div>
+</section>
+<div class="controls"><input id="search" type="search" placeholder="Pokémon oder Nummer suchen …" autocomplete="off"><select id="sort"><option value="dex">Dex-Nummer</option><option value="name">Name A–Z</option></select></div>
+<div class="filters" id="filters"><button class="chip active" data-filter="all">Alle</button><button class="chip" data-filter="owned">Habe ich</button><button class="chip" data-filter="needed">Brauche ich</button></div>
+<div id="loadNotice" class="notice">Pokémon-Daten werden geladen. Beim ersten Start ist eine Internetverbindung erforderlich. Danach werden Daten und bereits geladene Bilder für Offline-Nutzung zwischengespeichert.<div class="progressline"><span id="loadProgress"></span></div><div id="loadText" style="margin-top:5px">Verbinde mit PokéAPI …</div></div>
+<div id="generations"></div>
+<div class="toolbar"><button class="action" id="exportBtn">⬇ Fortschritt exportieren</button><button class="action" id="importBtn">⬆ Importieren</button><button class="action" id="resetBtn">Zurücksetzen</button><input id="fileInput" type="file" accept="application/json,.json" hidden></div>
+<div class="notice">Status antippen: wechselt zwischen <b>Brauche ich</b> und <b>Habe ich</b> (Standard: Brauche ich). Deine Markierungen bleiben auf diesem Gerät gespeichert. Exportiere gelegentlich eine Sicherung.</div>
+<div class="footer">Fan-Projekt, nicht mit Nintendo / The Pokémon Company verbunden.<br>Daten: PokéAPI · Artwork: PokéAPI Sprites / Official Artwork</div>
+</main>
+<script>
+const MAX=1025, bounds=[0,151,251,386,493,649,721,809,905,1025];
+const genNames=["Kanto","Johto","Hoenn","Sinnoh","Einall","Kalos","Alola","Galar","Paldea"];
+const genRoman=["I","II","III","IV","V","VI","VII","VIII","IX"];
+const STORAGE="pokedex1025-status-v1", DATA="pokedex1025-data-v1";
+let pokemon=[], status={}, activeFilter="all", openGen=1, dataReady=false;
+const $=id=>document.getElementById(id);
+function loadStatus(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(STORAGE)||"{}");
+  status={};
+  for(const [k,v] of Object.entries(raw)){
+   if(v==="owned")status[k]="owned";
+  }
+ }catch{status={}}
+}
+function saveStatus(){localStorage.setItem(STORAGE,JSON.stringify(status));}
+function getState(id){return status[id]==="owned"?"owned":"needed";}
+function genFor(id){for(let g=1;g<=9;g++)if(id<=bounds[g])return g;return 9}
+function fmt(n){return "#"+String(n).padStart(4,"0")}
+function imageUrl(id){return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`}
+function nameCase(s){return (s||"").split("-").map(x=>x?x[0].toUpperCase()+x.slice(1):x).join(" ")}
+async function getData(){
+ try{
+  const cached=localStorage.getItem(DATA);
+  if(cached){const parsed=JSON.parse(cached);if(parsed.length===MAX)return parsed}
+ }catch{}
+ const out=[];
+ for(let g=1;g<=9;g++){
+  const r=await fetch(`https://pokeapi.co/api/v2/generation/${g}/`);
+  if(!r.ok)throw new Error("PokéAPI ist gerade nicht erreichbar.");
+  const j=await r.json();
+  for(const s of j.pokemon_species){
+   const id=Number(s.url.match(/pokemon-species\/(\d+)/)?.[1]);
+   if(id&&id<=MAX)out.push({id,slug:s.name,gen:g,name:nameCase(s.name)});
+  }
+  $("loadText").textContent=`Generation ${g} geladen · ${out.length} Pokémon`;
+  $("loadProgress").style.width=(g/9*100)+"%";
+ }
+ out.sort((a,b)=>a.id-b.id);
+ localStorage.setItem(DATA,JSON.stringify(out));
+ return out;
+}
+async function enrichGermanNames(){
+ try{
+  const response=await fetch("https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv");
+  if(!response.ok)throw new Error("Deutsche Namen konnten nicht geladen werden.");
+  const csv=await response.text();
+  const lines=csv.split(/\r?\n/);
+  const german=new Map();
+  for(let n=1;n<lines.length;n++){
+   const line=lines[n];if(!line)continue;
+   const first=line.indexOf(","),second=line.indexOf(",",first+1),third=line.indexOf(",",second+1);
+   if(first<0||second<0||third<0)continue;
+   const id=Number(line.slice(0,first)),language=Number(line.slice(first+1,second));
+   if(language===6){
+    let name=line.slice(second+1,third);
+    if(name.startsWith('"')&&name.endsWith('"'))name=name.slice(1,-1).replace(/""/g,'"');
+    german.set(id,name);
+   }
+  }
+  pokemon.forEach(p=>{if(german.has(p.id))p.name=german.get(p.id)});
+  localStorage.setItem(DATA,JSON.stringify(pokemon));
+  render();
+ }catch(e){
+  console.warn(e);
+ }
+}
+function counts(items){
+ let have=0;
+ items.forEach(p=>{if(getState(p.id)==="owned")have++});
+ const need=items.length-have;
+ return {have,need}
+}
+function updateSummary(){
+ const c=counts(pokemon),pct=Math.round(c.have/MAX*100);
+ $("ownedCount").textContent=c.have;
+ $("needCount").textContent=`${c.need} brauche ich`;
+ $("checkedCount").textContent=`${c.have} habe ich`;
+ $("percent").textContent=pct+"%";
+ $("totalFill").style.width=pct+"%";
+}
+function matches(p){
+ const q=$("search").value.trim().toLocaleLowerCase("de");
+ const state=getState(p.id);
+ if(activeFilter!=="all"&&state!==activeFilter)return false;
+ return !q||p.name.toLocaleLowerCase("de").includes(q)||String(p.id).includes(q)||fmt(p.id).includes(q);
+}
+function makeCard(p){
+ const s=getState(p.id);
+ const el=document.createElement("button");
+ el.className="poke "+(s==="owned"?"owned":"needed");
+ el.type="button";
+ el.setAttribute("aria-label",`${p.name}, ${fmt(p.id)}, ${s==="owned"?"Habe ich":"Brauche ich"}`);
+ const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt="";img.src=imageUrl(p.id);img.onerror=()=>{img.style.opacity=".15";img.alt="Bild nicht verfügbar"};
+ const num=document.createElement("div");num.className="num";num.textContent=fmt(p.id);
+ const name=document.createElement("div");name.className="pname";name.textContent=p.name;
+ const stateEl=document.createElement("div");stateEl.className="state";stateEl.textContent=s==="owned"?"Habe ich":"Brauche ich";
+ const dot=document.createElement("span");dot.className="dot";
+ el.append(img,num,name,stateEl,dot);
+ el.addEventListener("click",()=>{
+  const cur=getState(p.id);
+  if(cur==="needed"){status[p.id]="owned";}
+  else{delete status[p.id];}
+  saveStatus();
+  render();
+ });
+ return el;
+}
+function render(){
+ if(!dataReady)return;
+ updateSummary();
+ const container=$("generations");container.innerHTML="";
+ const query=$("search").value.trim();
+ for(let g=1;g<=9;g++){
+  const all=pokemon.filter(p=>p.gen===g), filtered=all.filter(matches), c=counts(all);
+  if(query&&filtered.length===0)continue;
+  const section=document.createElement("section");section.className="gen";
+  const head=document.createElement("div");head.className="genhead";
+  const left=document.createElement("div");left.style.flex="1";
+  const title=document.createElement("div");title.className="gentitle";title.textContent=`Generation ${genRoman[g-1]} · ${genNames[g-1]}`;
+  const meta=document.createElement("div");meta.className="genmeta";meta.textContent=`${c.have} / ${all.length} vorhanden · #${String(all[0].id).padStart(3,"0")}–${all[all.length-1].id}`;
+  const mini=document.createElement("div");mini.className="mini";const span=document.createElement("span");span.style.width=(c.have/all.length*100)+"%";mini.append(span);
+  left.append(title,meta,mini);
+  const right=document.createElement("div");right.className="chev";right.textContent=(openGen===g||query)?"⌄":"›";
+  head.append(left,right);head.addEventListener("click",()=>{openGen=openGen===g?0:g;render()});section.append(head);
+  if(openGen===g||query){const grid=document.createElement("div");grid.className="grid";filtered.forEach(p=>grid.append(makeCard(p)));if(!filtered.length){const e=document.createElement("div");e.className="empty";e.textContent="Keine Treffer";grid.append(e)}section.append(grid)}
+  container.append(section);
+ }
+ if(!container.children.length){const e=document.createElement("div");e.className="empty";e.textContent="Keine Pokémon für diesen Filter gefunden.";container.append(e)}
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify({app:"Pokedex1025",version:1,exportedAt:new Date().toISOString(),status},null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="pokedex-1025-sicherung.json";a.click();URL.revokeObjectURL(url);
+}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("search").addEventListener("input",()=>render());$("sort").addEventListener("change",()=>{if($("sort").value==="name")pokemon.sort((a,b)=>a.name.localeCompare(b.name,"de"));else pokemon.sort((a,b)=>a.id-b.id);render()});
+$("themeBtn").addEventListener("click",()=>{const root=document.documentElement;const now=root.dataset.theme||"auto";root.dataset.theme=now==="dark"?"light":now==="light"?"auto":"dark";localStorage.setItem("pokedex1025-theme",root.dataset.theme);});
+const savedTheme=localStorage.getItem("pokedex1025-theme");if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+$("exportBtn").addEventListener("click",exportData);
+$("importBtn").addEventListener("click",()=>$("fileInput").click());
+$("fileInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=="Pokedex1025"||!d.status)throw Error();const clean={};for(const [k,v] of Object.entries(d.status)){if(v==="owned")clean[k]="owned";}status=clean;saveStatus();render();alert("Sicherung importiert.")}catch{alert("Diese Datei ist keine gültige Pokédex-Sicherung.")}e.target.value=""});
+$("resetBtn").addEventListener("click",()=>{if(confirm("Wirklich alle 1.025 Pokémon auf ‚Brauche ich‘ zurücksetzen?")){status={};saveStatus();render()}});
+loadStatus();
+(async()=>{try{pokemon=await getData();dataReady=true;$("loadNotice").style.display="none";render();if(pokemon.length!==MAX)throw new Error(`Es wurden ${pokemon.length} statt 1.025 Pokémon geladen.`);enrichGermanNames()}catch(e){$("loadText").textContent=e.message+" Bitte Internetverbindung prüfen und neu laden.";$("loadNotice").style.display="block"}})();
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>

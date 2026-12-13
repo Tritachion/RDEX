@@ -1,13 +1,13 @@
-# Pokédex 1025 – iPhone PWA
+# Pokédex Kartensammlung
 
 ## Was enthalten ist
 - 1.025 reguläre Nationaldex-Arten (#001–#1025), Generation I–IX
 - keine Regionalformen, Mega-Formen oder Gigadynamax-Formen als eigene Einträge
 - Offizielle Artwork-Bilder (PokéAPI Sprites)
-- Status-Zyklus: Ungeprüft → Habe ich → Brauche ich → Ungeprüft
+- Drei Sammel-Varianten: "Normal", "Full Art", "Illustration Rare"
 - Suche nach Name oder Nummer, Filter und Sortierung
-- Gesamt- und Generationenfortschritt
-- lokale Speicherung auf diesem Gerät
+- Gesamt- und Generationenfortschritt, Counter nach Art der gesammelten Karte
+- lokale Speicherung auf Gerät
 - JSON-Export und -Import
 - Dark/Light/automatische Darstellung
 - PWA-Installation und Offline-App-Shell; bereits geladene Bilder werden gecacht

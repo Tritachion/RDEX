@@ -108,7 +108,7 @@ input,select,button{font:inherit}input[type=search],select{width:100%;background
 </style>
 </head>
 <body>
-<header><div class="topline"><div><div class="brand">◉ Ronjas Pokédex Kartensammlung</div><div class="sub">Deine Sammlung hat doofe Ohren <img style="vertical-align:middle; width: 13px; height: 13px;" src="./smtng.png"></img> · Generation I–IX</div></div><button class="iconbtn" id="themeBtn" aria-label="Darstellung wechseln">◐</button></div></header>
+<header><div class="topline"><div><div class="brand">◉ Ronjas Pokédex Kartensammlung</div><div class="sub">Deine Sammlung <span id="phrase-ending-switcher-rdex">hat doofe Ohren <img style="vertical-align:middle; width: 13px; height: 13px;" src="./smtng.png"></img></span> · Generation I–IX</div></div><button class="iconbtn" id="themeBtn" aria-label="Darstellung wechseln">◐</button></div></header>
 <main>
 <section class="summary">
  <div class="stats"><div><div class="muted" style="font-size:12px">Gesamtfortschritt</div><div class="big"><span id="ownedCount">0</span><span class="muted" style="font-size:18px"> / 1025</span></div></div><div style="text-align:right"><div class="muted" style="font-size:12px">Vollständig</div><div class="big" id="percent">0%</div></div></div>
@@ -411,5 +411,91 @@ $("resetBtn").addEventListener("click",()=>{if(confirm("Wirklich alle 1.025 Pok�
 loadStatus();
 (async()=>{try{pokemon=await getData();dataReady=true;$("loadNotice").style.display="none";render();if(pokemon.length!==MAX)throw new Error(`Es wurden ${pokemon.length} statt 1.025 Pokémon geladen.`);enrichGermanNames()}catch(e){$("loadText").textContent=e.message+" Bitte Internetverbindung prüfen und neu laden.";$("loadNotice").style.display="block"}})();
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const ENDING_ELEMENT_ID = "phrase-ending-switcher-rdex";
+  // Liste beliebig erweiterbar:
+  // "weight" bestimmt die relative Häufigkeit (z. B. 80 / 10 / 10 = 80% / 10% / 10%).
+  const PHRASE_ENDINGS = [
+    {
+      weight: 95,
+      text: "ist die Beste!",
+    },
+    {
+      weight: 1,
+      text: "hat doofe Ohren!",
+    },
+    {
+      weight: 1,
+      text: "hat ja viel weniger drin als Kais Sammlung!",
+    },
+    {
+      weight: 1,
+      text: "läuft auch dann, wenn das WLAN mal wieder keine Lust hat!",
+    },
+    {
+      weight: 1,
+      text: "nimmt das Sammelfieber etwas zu wörtlich!",
+    },
+    {
+      weight: 1,
+      text: "besteht zu 90 % aus „brauche ich noch“ und zu 10 % aus Hoffnung!",
+    }
+  ];
+ 
+  function pickWeightedEnding(items) {
+    const validItems = items.filter(
+      (item) => item && typeof item.text === "string" && Number(item.weight) > 0
+    );
+    if (!validItems.length) return null;
+
+    const totalWeight = validItems.reduce((sum, item) => sum + Number(item.weight), 0);
+    let roll = Math.random() * totalWeight;
+
+    for (const item of validItems) {
+      roll -= Number(item.weight);
+      if (roll < 0) return item;
+    }
+
+    return validItems[validItems.length - 1];
+  }
+
+  function buildEndingNodes(ending) {
+    const fragment = document.createDocumentFragment();
+    fragment.appendChild(document.createTextNode(ending.text));
+
+    if (ending.imageSrc) {
+      const img = document.createElement("img");
+      img.src = ending.imageSrc;
+      img.alt = ending.imageAlt || "";
+      img.style.verticalAlign = "middle";
+      img.style.width = "13px";
+      img.style.height = "13px";
+      img.style.marginLeft = "4px";
+      fragment.appendChild(img);
+    }
+
+    return fragment;
+  }
+
+  function applyRandomEnding() {
+    const target = document.getElementById(ENDING_ELEMENT_ID);
+    if (!target) return;
+
+    const chosen = pickWeightedEnding(PHRASE_ENDINGS);
+    if (!chosen) return;
+
+    target.replaceChildren(buildEndingNodes(chosen));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyRandomEnding, { once: true });
+  } else {
+    applyRandomEnding();
+  }
+})();
 </script>
 </body></html>
